@@ -1,3 +1,14 @@
+## Rebuilt viewer (review branch)
+
+A lightweight Shiny viewer is available in `viewer/app.R` on
+`codex/bu3-shiny-viewer`. It preserves the saved 145-cell trajectory and expression;
+legacy Monocle is not loaded at runtime. No hosted preview has been published yet.
+See [launch, export and validation](docs/VIEWER.md) and
+[preview deployment and original-app preservation](docs/DEPLOY.md).
+
+The analysis instructions below are retained for the published analysis. Launch the
+viewer using the guide above; rerunning the analysis is unnecessary for viewing it.
+
 # Single Cell data for "Prospective isolation and single cell profiling of NKX2-1+/CD47+ human lung progenitors derived from pluripotent stem cells"
 ------
 The data and associated scripts that were used to create the single cell figures

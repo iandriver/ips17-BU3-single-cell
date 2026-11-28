@@ -1,0 +1,73 @@
+# Reproducible viewer
+
+The original analysis scripts and saved objects are unchanged. The viewer reads only
+`viewer/data/bu3.rds`, a base-R export of the public `kmeans2_new_allgene200.RDS`.
+It does not run Monocle, dimension reduction, cell ordering, normalization or fitting.
+The app contains no private reference or original deployment archive.
+
+## Launch
+
+Use R 4.6.0. From the repository root:
+
+```r
+install.packages('renv', repos='https://cloud.r-project.org') # tested with renv 1.3.1
+renv::restore(project='viewer', prompt=FALSE)
+.libPaths(c(renv::paths$library(project='viewer'), .libPaths()))
+shiny::runApp('viewer')
+```
+
+The primary file for hosting is `viewer/app.R`. The runtime lockfile is
+`viewer/renv.lock` (Shiny 1.15.0 and all 30 transitive dependencies, R 4.6.0).
+Only `viewer/` is needed for deployment. No credentials or network data downloads
+are required at runtime. `viewer/data/cells.tsv` is an inspectable public export.
+
+## Re-export and validate
+
+Use R 4.6.0 with Matrix 1.7-5. The exporter asserts both versions and the source
+SHA-256 before extracting serialized attributes. The old igraph layout is decoded
+only for this exact source hash, then reduced to an ordinary edge table. Neither
+Monocle nor Biobase is required. The serving process needs neither Matrix nor igraph.
+
+```sh
+Rscript scripts/export_data.R
+Rscript scripts/validate_export.R
+# Optional local private reference, kept OUTSIDE the checkout:
+Rscript scripts/validate_export.R /absolute/private/path/reference.tsv
+Rscript tests/viewer.R # after activating the locked library
+```
+
+The exporter preserves all 12,837 × 145 expression values, reducedDimS coordinates,
+reducedDimK graph positions and 144 saved edges. It converts metadata factors to
+strings without changing labels. Pseudotime is copied as a double without reversal.
+The target is the 145-cell Monocle cohort, not the 153-cell earlier heatmap.
+
+Expression points match `plot_genes_in_pseudotime(..., relative_expr=FALSE)` in
+the paper script: round the stored expression and floor values at 1, then plot on a
+logarithmic axis. The viewer intentionally shows points without fitted curves.
+The original plotting scripts also fit a negative-binomial spline through Monocle;
+those fitted expectations are not claimed to be reproduced here. Gene search is
+case-insensitive and server-side; the selector returns only existing gene symbols.
+Pseudotime is not chronological time, and CellType is the saved annotation.
+
+## Validation on 2026-11-28
+
+- Exact public-object equality for every expression value, both cell coordinates,
+  and pseudotime; connected stored graph with 145 nodes and 144 edges.
+- Private archived cell table: all 145 SampleIDs, states and origins agree after
+  joining by SampleID. 80 BU3 / 65 ips17; states 1–7: 24, 8, 10, 57, 21, 13, 12.
+  Maximum pseudotime difference: 4.9737991503207013e-14 (tolerance 1e-12).
+- `shiny::testServer` exercised the actual server: both plot outputs, six metadata
+  choices, all six Figure 6 genes, lowercase matching, invalid/empty selection,
+  and recovery. The test was repeated using a fresh lockfile-restored library.
+- Chrome at `http://127.0.0.1:3839/`: fresh process launch and restart rendered both
+  plots. Typing `cd47` returned CD47 and changed the expression panel. An unmatched
+  query cleared expression and showed the validation message. Reload recovered.
+- Visual comparison with [Figure 6E–F](https://www.jci.org/articles/view/89950/figure/6):
+  the left-to-right trajectory, upward right branch and downward right branch agree.
+  NKX2-1, CD47, SOX9, NFIB, FGB and APOA2 scatter distributions qualitatively agree.
+  This is not a pixel-level or fitted-curve parity claim.
+
+Local R was 4.6.0 on macOS arm64. CRAN's binary Shiny reported it was built under
+R 4.6.1; installation, fresh restore and the tests passed. Linux/Connect Cloud
+installation, hosted cold start, remote logs and original-app UI parity remain
+unverified until a signed-in deployment is possible.

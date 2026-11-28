@@ -1,0 +1,9 @@
+.local/
+.Rhistory
+.RData
+.Rproj.user/
+renv/library/
+renv/staging/
+viewer/renv/library/
+viewer/renv/staging/
+rsconnect/

@@ -3,7 +3,8 @@
 Status (2026-11-28): local viewer validated; no Posit preview is published. Both
 shinyapps.io and Connect Cloud opened login screens. No original bundle was
 available without authentication, so preservation and migration eligibility remain
-unverified. It is not known which app is flagged for the November 30 purge.
+unverified. The original public BU3 app did load and render plots successfully.
+It is not known which app is flagged for the November 30 purge.
 
 ## Preserve the original first
 

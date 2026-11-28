@@ -69,5 +69,7 @@ Pseudotime is not chronological time, and CellType is the saved annotation.
 
 Local R was 4.6.0 on macOS arm64. CRAN's binary Shiny reported it was built under
 R 4.6.1; installation, fresh restore and the tests passed. Linux/Connect Cloud
-installation, hosted cold start, remote logs and original-app UI parity remain
-unverified until a signed-in deployment is possible.
+installation, hosted cold start and remote logs remain unverified until a signed-in
+deployment is possible. The original public BU3 app also loaded and rendered its
+trajectory, NKX2-1 state jitter and pseudotime plots; orientation agreed. Its complete
+UI, fitted curves and other genes were not exhaustively compared.

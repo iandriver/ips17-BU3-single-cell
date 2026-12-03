@@ -1,10 +1,13 @@
 # Separate Connect Cloud preview
 
-Status (2026-11-28): local viewer validated; no Posit preview is published. Both
-shinyapps.io and Connect Cloud opened login screens. No original bundle was
-available without authentication, so preservation and migration eligibility remain
-unverified. The original public BU3 app did load and render plots successfully.
-It is not known which app is flagged for the November 30 purge.
+Status (2026-12-03): local viewer validated; no Posit preview is published yet.
+The owner downloaded the original bundle from the signed-in dashboard for app
+150795, `ips17-bu3_single_cell_data`. An owner-only copy was preserved outside Git.
+Archive inspection found the original app.R, manifest, packrat dependency records
+and the exact saved object used by the rebuild (matching SHA-256). No archive or
+private reference was uploaded. Posit is signed in; GitHub repository-only read
+access was approved, with installation awaiting GitHub account reauthentication.
+Migration eligibility and the identity of any purge-flagged app remain unverified.
 
 ## Preserve the original first
 

@@ -73,3 +73,17 @@ installation, hosted cold start and remote logs remain unverified until a signed
 deployment is possible. The original public BU3 app also loaded and rendered its
 trajectory, NKX2-1 state jitter and pseudotime plots; orientation agreed. Its complete
 UI, fitted curves and other genes were not exhaustively compared.
+
+## Original bundle preservation (2026-12-03)
+
+The dashboard identified application 150795 and the exact original BU3 URL. The
+downloaded archive was inspected without running its code, then preserved with
+owner-only permissions outside Git. Its app.R loads kmeans2_new_allgene200.RDS;
+that object's SHA-256 exactly matches the public source pinned by the exporter.
+The archive contains the original deployment dependencies (R 3.3.2, Monocle 2.2.0,
+Shiny 1.0.0). These legacy dependencies are not used by the rebuilt viewer.
+
+The original app calls the default relative-expression pseudotime view. This
+viewer follows the paper script's explicit absolute-expression setting instead.
+Together with omitted fitted curves and the original app's additional jitter
+plot, this is a documented difference from the original UI, not full app parity.

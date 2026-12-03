@@ -1,0 +1,16 @@
+{
+  "content_id": "01a23c64-8e5f-c196-1c63-8d0e8456c795",
+  "preview_url": "https://01a23c64-8e5f-c196-1c63-8d0e8456c795.share.connect.posit.cloud/",
+  "admin_url": "https://connect.posit.cloud/iandriver/content/01a23c64-8e5f-c196-1c63-8d0e8456c795",
+  "title": "BU3 single-cell viewer \u2014 preview",
+  "published_commit": "d8ee471bd13cd25cb59fcd64fe7120568cd2df13",
+  "branch": "codex/bu3-shiny-viewer",
+  "primary_file": "viewer/app.R",
+  "runtime_R": "4.6.0",
+  "runtime_shiny": "1.15.0",
+  "locked_packages": 31,
+  "auto_publish": false,
+  "verified_date": "2026-12-03",
+  "original_app_id": 150795,
+  "migration_finalized": false
+}

@@ -69,8 +69,8 @@ Pseudotime is not chronological time, and CellType is the saved annotation.
 
 Local R was 4.6.0 on macOS arm64. CRAN's binary Shiny reported it was built under
 R 4.6.1; installation, fresh restore and the tests passed. Linux/Connect Cloud
-installation, hosted cold start and remote logs remain unverified until a signed-in
-deployment is possible. The original public BU3 app also loaded and rendered its
+installation and initial hosted startup were subsequently verified on December 3
+(see below). The original public BU3 app also loaded and rendered its
 trajectory, NKX2-1 state jitter and pseudotime plots; orientation agreed. Its complete
 UI, fitted curves and other genes were not exhaustively compared.
 
@@ -87,3 +87,27 @@ The original app calls the default relative-expression pseudotime view. This
 viewer follows the paper script's explicit absolute-expression setting instead.
 Together with omitted fitted curves and the original app's additional jitter
 plot, this is a documented difference from the original UI, not full app parity.
+
+## Hosted verification (2026-12-03)
+
+[Separate preview](https://01a23c64-8e5f-c196-1c63-8d0e8456c795.share.connect.posit.cloud/)
+from commit `d8ee471bd13cd25cb59fcd64fe7120568cd2df13` passed these browser checks:
+
+- Both plots rendered on first hosted startup and after closing/reopening the
+  standalone page. The build log confirms a fresh R worker reached listening
+  state in approximately one second. A forced container suspension/resume was
+  not tested.
+- All six paper genes rendered via lowercase symbol search: NKX2-1, CD47, SOX9,
+  NFIB, FGB and APOA2.
+- All six metadata selections updated coloring; the Cell type legend and both
+  plots visibly changed. An unmatched query cleared expression and showed a
+  validation message; selecting nkx2-1 recovered the plot.
+- Clicking a trajectory point displayed ips17_C27, state 1, pseudotime 0.45452,
+  ips17 origin, High NKX2-1 Cells and Non_mitotic.
+- The public entry point returned HTTP 200 without authentication.
+- Connect Cloud history confirms R 4.6.0, Shiny 1.15.0 and all 31 locked packages,
+  with the expected /cloud/project/viewer working directory. Build logs showed
+  successful startup without errors.
+
+The preview remains separate from the original URL. Fitted curves and full
+original-UI parity are still not claimed.

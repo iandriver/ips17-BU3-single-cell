@@ -1,0 +1,3 @@
+PASS: all expression values, cell coordinates and pseudotimes equal the public saved object exactly.
+PASS: target cohort counts; stored graph is a connected 145-node tree.
+PASS: private archived reference: 145/145 SampleIDs, states and origins match; max pseudotime difference 4.9737991503207013e-14 (tolerance 1e-12).

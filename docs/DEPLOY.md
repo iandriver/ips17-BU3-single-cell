@@ -1,4 +1,4 @@
-# Separate Connect Cloud preview
+# Connect Cloud deployment
 
 Status (2026-12-03): the rebuilt viewer is deployed and browser-tested as a separate
 [Connect Cloud preview](https://01a23c64-8e5f-c196-1c63-8d0e8456c795.share.connect.posit.cloud/).
@@ -19,11 +19,41 @@ object also exactly matches the public source used by the rebuild. No archive or
 private reference was uploaded. The approved GitHub integration has read access
 for only the public `iandriver/ips17-BU3-single-cell` repository.
 
-The original shinyapps.io app was not archived, redirected or redeployed. Connect
-Cloud currently has no linked shinyapps.io account. Linking would grant access to
-that account's applications and requires owner authorization through the normal
-flow before migration eligibility can be checked. No migration has been staged or
-finalized. The identity of any purge-flagged app remains unverified.
+The original shinyapps.io app was not archived, redirected or redeployed. The owner
+authorized linking account `iandriver` and the official rsconnect publishing client.
+The linked migration is staged and tested as **Preview**, not finalized. The identity
+of any purge-flagged app remains unverified.
+
+## Linked viewer staged on 2026-12-04
+
+Validated target: <https://iandriver-ips17-bu3-single-cell-data.share.connect.posit.cloud/>.
+[Admin](https://connect.posit.cloud/iandriver/content/01a23cfe-53e3-ecbd-c797-23f2e8f1d7e1)
+content ID: `01a23cfe-53e3-ecbd-c797-23f2e8f1d7e1`, linked to original app 150795.
+This is distinct from the standalone preview above. The migration dashboard lists
+this exact app as **Preview** and offers Finalize; Finalize has not been selected.
+
+The initial legacy bundle failed because BiocGenerics 0.20.0 could not be downloaded
+from its old Bioconductor URL (404). The migration source settings are read-only.
+The supported rsconnect 1.12.0 workflow retargeted the local deployment record with
+`migrateToConnectCloud()` and deployed the rebuilt viewer to that same content ID.
+Only five public files were uploaded: `app.R`, `R/viewer.R`, `data/bu3.rds`,
+`data/cells.tsv`, and `renv.lock`. The temporary manifest was verified to contain
+exactly these files and the 31 locked dependencies, then kept outside tracked files.
+No private original archive or reference table was uploaded.
+
+Publish request `a116e404-9f7a-4740-8ecc-adc7226fa8f8` succeeded. Cloud logs show
+all 31 pinned packages, R 4.6.0 and Shiny 1.15.0; the fresh worker started at
+09:13:57 Eastern and listened at 09:13:59. These are log timestamps, not measured
+end-to-end latency. The deployed five files match the viewer at commit `9e7e279`.
+
+At the linked public URL, unauthenticated HTTP returned 200; browser tests passed
+for startup, both rendered plots, reload, pseudotime coloring, all six marker genes
+(NKX2-1, CD47, SOX9, NFIB, FGB, APOA2), lowercase search, invalid-gene validation
+and recovery. All metadata options and cell inspection were additionally tested
+on the identical standalone build. Forced suspension/resumption was not tested.
+Do not Finalize until Ian separately approves the permanent original-URL redirect
+and archival after reviewing this target.
+
 
 ## Original preservation procedure
 
